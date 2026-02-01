@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Historical Dates</title>
+  </head>
+  <body>
+    <div class="historical">
+      <div class="historical__container">
+        <!-- Left title block -->
+        <div class="historical__title-block">
+          <svg
+            width="5"
+            height="120"
+            viewBox="0 0 5 120"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M2.5 0L2.49999 120"
+              stroke="url(#paint0_linear_1_56)"
+              stroke-width="5"
+            />
+            <defs>
+              <linearGradient
+                id="paint0_linear_1_56"
+                x1="3"
+                y1="-6"
+                x2="2.99999"
+                y2="102"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop stop-color="#3877EE" />
+                <stop offset="1" stop-color="#EF5DA8" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <h1 class="historical__title">Исторические<br />даты</h1>
+        </div>
+
+        <!-- Main years -->
+        <div class="historical__years">
+          <span class="historical__year historical__year--left">2015</span>
+          <span class="historical__year historical__year--right">2022</span>
+          <svg
+            width="280"
+            height="1"
+            viewBox="0 0 280 1"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path d="M0 0.5H280" stroke="#C7CDD9" />
+          </svg>
+        </div>
+
+        <!-- Circle -->
+        <div class="historical__circle">
+          <div class="historical__orbit-dots">
+            <div id="first_dot" class="historical__orbit-dot">
+              <div class="historical__dot-content">
+                <span class="historical__dot-number">6</span>
+                <span class="historical__dot-title">Наука</span>
+              </div>
+            </div>
+            <div id="second_dot" class="historical__orbit-dot">
+              <div class="historical__dot-content">
+                <span class="historical__dot-number">6</span>
+                <span class="historical__dot-title">Наука</span>
+              </div>
+            </div>
+            <div id="third_dot" class="historical__orbit-dot">
+              <div class="historical__dot-content">
+                <span class="historical__dot-number">6</span>
+                <span class="historical__dot-title">Наука</span>
+              </div>
+            </div>
+            <div id="fourth_dot" class="historical__orbit-dot">
+              <div class="historical__dot-content">
+                <span class="historical__dot-number">6</span>
+                <span class="historical__dot-title">Наука</span>
+              </div>
+            </div>
+            <div id="fifth_dot" class="historical__orbit-dot">
+              <div class="historical__dot-content">
+                <span class="historical__dot-number">6</span>
+                <span class="historical__dot-title">Наука</span>
+              </div>
+            </div>
+            <div id="sixth_dot" class="historical__orbit-dot is-active">
+              <div class="historical__dot-content">
+                <span class="historical__dot-number">6</span>
+                <span class="historical__dot-title">Наука</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="historical__controls">
+          <div class="historical__counter">01/06</div>
+
+          <div class="historical__buttons">
+            <button class="historical__nav-btn historical__nav-btn--prev">
+              <svg width="10" height="14" viewBox="0 0 10 14" fill="none">
+                <path
+                  d="M8.5 1L2.5 7L8.5 13"
+                  stroke="#42567A"
+                  stroke-width="2"
+                />
+              </svg>
+            </button>
+
+            <button class="historical__nav-btn historical__nav-btn--next">
+              <svg
+                width="9"
+                height="14"
+                viewBox="0 0 9 14"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M0.707092 0.707108L6.95709 6.95711L0.707093 13.2071"
+                  stroke="#42567A"
+                  stroke-width="2"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cards -->
+        <div class="historical__cards">
+          <div id="first_card" class="historical__card">
+            <h3 class="card_title">2015</h3>
+            <p class="card_text">
+              13 сентября — частное солнечное затмение, видимое в Южной Африке и
+              части Антарктиды
+            </p>
+          </div>
+
+          <div id="second_card" class="historical__card">
+            <h3 class="card_title">2016</h3>
+            <p class="card_text">
+              Телескоп «Хаббл» обнаружил самую удалённую из всех обнаруженных
+              галактик, получившую обозначение GN-z11
+            </p>
+          </div>
+
+          <div id="third_card" class="historical__card">
+            <h3 class="card_title">2017</h3>
+            <p class="card_text">
+              Компания Tesla официально представила первый в мире электрический
+              грузовик Tesla Semi
+            </p>
+          </div>
+
+          <button class="historical__next-card">
+            <svg
+              width="8"
+              height="12"
+              viewBox="0 0 8 12"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M0.707093 0.707092L5.70709 5.70709L0.707093 10.7071"
+                stroke="#3877EE"
+                stroke-width="2"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
