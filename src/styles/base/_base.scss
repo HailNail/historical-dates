@@ -1,0 +1,49 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+
+:root {
+  --title-color: #{$color-title};
+  --blue: #{$color-blue};
+  --pink: #{$color-pink};
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: $font-primary;
+  background: $color-bg;
+  min-height: 100vh;
+}
+
+.historical {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  // Fluid padding calculation preserved
+  padding-left: calc(20px + (320 - 20) * ((100vw - 1440px) / (1920 - 1440)));
+  background: $color-bg;
+
+  @include mobile {
+    padding-left: 0;
+  }
+}
+
+.historical__container {
+  width: 100%;
+  max-width: $container-desktop-width;
+  height: $container-desktop-height;
+  position: relative;
+  background: $color-bg;
+
+  @include mobile {
+    width: auto;
+    overflow-x: hidden;
+    max-width: 100%;
+    height: 100vh;
+  }
+}

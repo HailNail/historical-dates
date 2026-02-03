@@ -1,69 +1,54 @@
-import React from "react";
-import "./TimePeriodsBlock.scss";
-import { TimePeriod } from "./types";
-
-const mockPeriods: TimePeriod[] = [
-  {
-    id: 1,
-    title: "Наука",
-    startYear: 2015,
-    endYear: 2022,
-    events: [
-      {
-        year: 2015,
-        text: "13 сентября — частное солнечное затмение...",
-      },
-      {
-        year: 2016,
-        text: "Телескоп «Хаббл» обнаружил...",
-      },
-      {
-        year: 2017,
-        text: "Tesla представила электрический грузовик",
-      },
-    ],
-  },
-];
+import React, { useState } from "react";
+import { PeriodHeader } from "./PeriodHeader";
+import { PeriodCircle } from "./PeriodCircle";
+import { PeriodControls } from "./PeriodControls";
+import { EventsSlider } from "./EventSlider";
+import { mockPeriods } from "../../data/mockPeriods";
 
 export const TimePeriodsBlock: React.FC = () => {
-  const periods: TimePeriod[] = mockPeriods;
+  const periods = mockPeriods;
+  const items = mockPeriods.map((item) => ({
+    title: item.title,
+  }));
 
-  const activePeriod = periods[0];
+  const [activePeriodIndex, setActivePeriodIndex] = useState(0);
+
+  const activePeriod = periods[activePeriodIndex];
+
+  const handleSelectPeriod = (index: number) => {
+    setActivePeriodIndex(index);
+  };
+
+  const handlePrev = () => {
+    setActivePeriodIndex((prev) => Math.max(prev - 1, 0));
+  };
+
+  const handleNext = () => {
+    setActivePeriodIndex((prev) => Math.min(prev + 1, periods.length - 1));
+  };
 
   return (
     <section className="historical">
       <div className="historical__container">
-        {/* Title */}
-        <div className="historical__title-block">
-          <h1 className="historical__title">
-            Исторические
-            <br />
-            даты
-          </h1>
-        </div>
+        <PeriodHeader
+          startYear={activePeriod.startYear}
+          endYear={activePeriod.endYear}
+        />
 
-        {/* Years */}
-        <div className="historical__years">
-          <span className="historical__year historical__year--left">
-            {activePeriod.startYear}
-          </span>
-          <span className="historical__year historical__year--right">
-            {activePeriod.endYear}
-          </span>
-        </div>
+        <PeriodCircle
+          items={items}
+          activeIndex={activePeriodIndex}
+          onSelect={handleSelectPeriod}
+        />
 
-        {/* Circle (still static) */}
-        <div className="historical__circle" />
+        <PeriodControls
+          current={activePeriodIndex + 1}
+          total={periods.length}
+          onPrev={handlePrev}
+          onNext={handleNext}
+        />
 
-        {/* Cards */}
-        <div className="historical__cards">
-          {activePeriod.events.map((event) => (
-            <div key={event.year} className="historical__card">
-              <h3 className="card_title">{event.year}</h3>
-              <p className="card_text">{event.text}</p>
-            </div>
-          ))}
-        </div>
+        <EventsSlider events={activePeriod.events} />
       </div>
     </section>
   );

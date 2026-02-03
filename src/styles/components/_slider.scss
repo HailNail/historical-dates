@@ -1,0 +1,83 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.historical__cards {
+  position: relative;
+  width: 100%;
+  padding-top: 537px;
+  pointer-events: none;
+
+  @include mobile {
+    padding-top: 240px;
+  }
+}
+
+.historical__cards-viewport {
+  width: 1360px;
+  overflow: hidden;
+  padding-left: 80px;
+  position: relative;
+  pointer-events: all;
+
+  .swiper {
+    width: 100%;
+    overflow: clip;
+  }
+
+  @include mobile {
+    width: 100%;
+    padding-left: 20px;
+    -webkit-mask-image: linear-gradient(to right, black 85%, transparent 100%);
+    mask-image: linear-gradient(to right, black 85%, transparent 100%);
+  }
+}
+
+.swiper-slide.historical__card {
+  width: 320px;
+  flex-shrink: 0;
+  opacity: 1;
+  cursor: grab;
+  user-select: none;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  @include mobile {
+    transition: opacity 0.3s ease;
+    opacity: 0.4;
+
+    &.swiper-slide-active {
+      opacity: 1;
+    }
+  }
+}
+
+.card_title {
+  font-family: $font-accent;
+  color: $color-card-title;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 25px;
+  margin: 0;
+  line-height: 120%;
+  text-transform: uppercase;
+  pointer-events: none;
+
+  @include mobile {
+    font-size: 16px;
+  }
+}
+
+.card_text {
+  font-size: 20px;
+  color: $color-title;
+  pointer-events: none;
+
+  @include mobile {
+    font-size: 14px;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+  }
+}

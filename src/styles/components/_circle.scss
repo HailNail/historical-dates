@@ -1,0 +1,109 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.historical__circle {
+  position: absolute;
+  left: 452px;
+  top: 215px;
+  width: $circle-dim;
+  height: $circle-dim;
+  border: 1px solid rgba(66, 86, 122, 0.2);
+  border-radius: 50%;
+
+  @include mobile {
+    border: none;
+    transform: none !important;
+    border-radius: 0;
+    left: 117px;
+    top: 530px;
+    width: 86px;
+    height: 6px;
+  }
+}
+
+.historical__orbit-dots {
+  @include mobile {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.historical__orbit-dot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: $dot-size;
+  height: $dot-size;
+  background: $color-title;
+  border-radius: 50%;
+  border: 1px solid $color-title;
+  cursor: pointer;
+  padding: 0;
+  transition:
+    width 0.3s ease,
+    height 0.3s ease,
+    background 0.3s ease;
+
+  &:hover:not(.is-active),
+  &.is-active {
+    width: $active-dot-size;
+    height: $active-dot-size;
+    background: $color-bg;
+    border: 1px solid $color-border;
+
+    .historical__dot-content {
+      display: flex;
+    }
+  }
+
+  @include mobile {
+    // Force dots out of the circle layout for mobile
+    position: static !important;
+    transform: none !important;
+    top: auto !important;
+    left: auto !important;
+    width: $dot-size !important;
+    height: $dot-size !important;
+    background: $color-title !important;
+    border: none !important;
+    opacity: 0.4;
+    transition: opacity 0.3s ease;
+
+    &.is-active {
+      opacity: 1;
+      background: $color-title !important;
+    }
+  }
+}
+
+.historical__dot-content {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+
+  @include mobile {
+    display: none !important;
+  }
+}
+
+.historical__dot-number {
+  font-size: 20px;
+  color: $color-title;
+}
+
+.historical__dot-title {
+  position: absolute;
+  left: calc(100% + 20px);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 30px;
+  white-space: nowrap;
+  color: $color-title;
+}

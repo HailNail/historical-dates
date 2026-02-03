@@ -1,0 +1,78 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.historical__title-block {
+  padding-top: 170px;
+  display: flex;
+  justify-items: center;
+  align-items: center;
+
+  svg {
+    @include mobile {
+      display: none;
+    }
+  }
+
+  @include mobile {
+    padding-top: 59px;
+  }
+}
+
+.historical__title {
+  margin: 0;
+  padding-left: 80px;
+  font-size: 56px;
+  line-height: 120%;
+  font-weight: 700;
+  color: $color-title;
+
+  @include mobile {
+    padding-left: 20px;
+    font-size: 20px;
+  }
+}
+
+.historical__years {
+  position: absolute;
+  top: 400px;
+  left: 217px;
+  display: flex;
+  gap: 100px;
+  justify-items: center;
+
+  svg {
+    display: none;
+  }
+
+  @include mobile {
+    top: 163px;
+    left: 20px;
+    gap: 28px;
+
+    svg {
+      position: absolute;
+      display: block;
+      top: 130px;
+    }
+  }
+}
+
+.historical__year {
+  font-size: 200px;
+  line-height: 160px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+
+  &--left {
+    color: $color-blue;
+  }
+  &--right {
+    color: $color-pink;
+  }
+
+  @include mobile {
+    line-height: 130%;
+    font-size: 56px;
+  }
+}

@@ -1,0 +1,130 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// Slider Navigation Buttons (Hidden on mobile)
+.historical__next-card,
+.historical__prev-card {
+  width: 40px;
+  height: 40px;
+  top: 578px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  border: none;
+  background: white;
+  box-shadow: 0 0 15px rgba(56, 119, 238, 0.1);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+
+  &:not(.swiper-button-disabled) {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  &.swiper-button-disabled {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.historical__next-card {
+  position: absolute;
+  right: 20px;
+  z-index: 20;
+}
+
+.historical__prev-card {
+  position: absolute;
+  left: 20px;
+  z-index: 20;
+}
+
+// Circle Controls (Counter + Buttons)
+.historical__controls {
+  position: absolute;
+  top: 697px;
+  left: 80px;
+  width: 120px;
+  height: 88px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  @include mobile {
+    left: 20px;
+    top: 505px;
+    width: 58px;
+    height: 50px;
+    gap: 8px;
+  }
+}
+
+.historical__counter {
+  font-family: $font-primary;
+  font-size: 14px;
+  line-height: 18px;
+  color: $color-title;
+  font-weight: 400;
+}
+
+.historical__buttons {
+  display: flex;
+  gap: 20px;
+
+  @include mobile {
+    gap: 8px;
+  }
+}
+
+.historical__nav-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 1px solid rgba(66, 86, 122, 0.5);
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+
+  .icon-mobile {
+    display: none;
+  }
+
+  .icon-desktop {
+    display: block;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+
+    svg path {
+      stroke: rgba(66, 86, 122, 0.5);
+    }
+  }
+
+  &:hover:not(:disabled) {
+    background: white;
+  }
+
+  @include mobile {
+    width: 25px;
+    height: 25px;
+
+    .icon-desktop {
+      display: none !important;
+    }
+    .icon-mobile {
+      display: block !important;
+    }
+  }
+}
